@@ -1,16 +1,36 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router-dom';
+import { AuthContext } from '../provider/AuthProvider';
 
 const Register = () => {
+  const { createUser } = use(AuthContext);
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log(e.target);
+
     const form = e.target;
+
     const name = form.name.value;
+
     const photo = form.photo.value;
+
     const email = form.email.value;
+
     const password = form.password.value;
-    console.log(name,photo,email,password);
+
+    console.log({ name, photo, email, password });
+
+    createUser(email, password)
+      .then((result) => {
+        const user = result.user;
+
+        console.log(user);
+      })
+
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorMessage);
+      });
   };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300 px-4 py-10">
@@ -25,6 +45,7 @@ const Register = () => {
             type="text"
             className="input input-bordered w-full mb-4"
             placeholder="Enter your name"
+            required
           />
 
           {/* Photo URL */}
@@ -35,6 +56,7 @@ const Register = () => {
             type="text"
             className="input input-bordered w-full mb-4"
             placeholder="Enter photo URL"
+            required
           />
 
           {/* Email */}
@@ -45,6 +67,7 @@ const Register = () => {
             type="email"
             className="input input-bordered w-full mb-4"
             placeholder="Enter your email"
+            required
           />
 
           {/* Password */}
@@ -55,6 +78,7 @@ const Register = () => {
             type="password"
             className="input input-bordered w-full mb-2"
             placeholder="Enter your password"
+            required
           />
 
           {/* Terms & Conditions */}
