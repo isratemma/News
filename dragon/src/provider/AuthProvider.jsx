@@ -1,19 +1,17 @@
 import React, { createContext, useState } from 'react';
-const AuthContext = createContext();
 
-const AuthProvider = ({children}) => {
-  const [user, setUser] = useState({
-    name: 'Ema Pakhi',
-    email:'emapakhi@gmail.com'
-  });
+export const AuthContext = createContext();
+
+const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+
   const authData = {
     user,
     setUser,
-  }
+  };
+
   return (
-    <AuthContext value={authData}>
-      {children}
-    </AuthContext>
+    <AuthContext.Provider value={authData}>{children}</AuthContext.Provider>
   );
 };
 

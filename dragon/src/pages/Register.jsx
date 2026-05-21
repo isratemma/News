@@ -2,59 +2,76 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const Register = () => {
+  const handleRegister = (e) => {
+    e.preventDefault();
+    console.log(e.target);
+    const form = e.target;
+    const name = form.name.value;
+    const photo = form.photo.value;
+    const email = form.email.value;
+    const password = form.password.value;
+    console.log(name,photo,email,password);
+  };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300 px-4 py-10">
       <fieldset className="fieldset w-full max-w-md bg-white shadow-2xl rounded-2xl p-8 border border-gray-200">
         <h2 className="text-3xl font-bold text-center mb-8">Create Account</h2>
+        <form onSubmit={handleRegister}>
+          {/* Name */}
+          <label className="label text-base font-medium">Your Name</label>
 
-        {/* Name */}
-        <label className="label text-base font-medium">Your Name</label>
+          <input
+            name="name"
+            type="text"
+            className="input input-bordered w-full mb-4"
+            placeholder="Enter your name"
+          />
 
-        <input
-          type="text"
-          className="input input-bordered w-full mb-4"
-          placeholder="Enter your name"
-        />
+          {/* Photo URL */}
+          <label className="label text-base font-medium">Photo URL</label>
 
-        {/* Photo URL */}
-        <label className="label text-base font-medium">Photo URL</label>
+          <input
+            name="photo"
+            type="text"
+            className="input input-bordered w-full mb-4"
+            placeholder="Enter photo URL"
+          />
 
-        <input
-          type="text"
-          className="input input-bordered w-full mb-4"
-          placeholder="Enter photo URL"
-        />
+          {/* Email */}
+          <label className="label text-base font-medium">Email Address</label>
 
-        {/* Email */}
-        <label className="label text-base font-medium">Email Address</label>
+          <input
+            name="email"
+            type="email"
+            className="input input-bordered w-full mb-4"
+            placeholder="Enter your email"
+          />
 
-        <input
-          type="email"
-          className="input input-bordered w-full mb-4"
-          placeholder="Enter your email"
-        />
+          {/* Password */}
+          <label className="label text-base font-medium">Password</label>
 
-        {/* Password */}
-        <label className="label text-base font-medium">Password</label>
+          <input
+            name="password"
+            type="password"
+            className="input input-bordered w-full mb-2"
+            placeholder="Enter your password"
+          />
 
-        <input
-          type="password"
-          className="input input-bordered w-full mb-2"
-          placeholder="Enter your password"
-        />
+          {/* Terms & Conditions */}
+          <label className="label cursor-pointer justify-start gap-3 mb-6">
+            <input type="checkbox" className="checkbox checkbox-neutral" />
 
-        
-        {/* Terms & Conditions */}
-        <label className="label cursor-pointer justify-start gap-3 mb-6">
-          <input type="checkbox" className="checkbox checkbox-neutral" />
+            <span className="text-sm">I agree to the Terms & Conditions</span>
+          </label>
 
-          <span className="text-sm">I agree to the Terms & Conditions</span>
-        </label>
-
-        {/* Register Button */}
-        <button className="btn btn-neutral w-full rounded-xl text-lg mb-5">
-          Register
-        </button>
+          {/* Register Button */}
+          <button
+            type="submit"
+            className="btn btn-neutral w-full rounded-xl text-lg mb-5"
+          >
+            Register
+          </button>
+        </form>
 
         {/* Login Link */}
         <p className="text-center text-sm">
